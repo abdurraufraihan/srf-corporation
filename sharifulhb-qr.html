@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shariful Hasan — Head of Business, SRF Corporation | Digital Business Card</title>
+
+  <meta name="description" content="Digital business card of Shariful Hasan, Head of Business at SRF Corporation — laboratory solutions for Bangladesh. Save the contact straight to your phone with one tap.">
+  <meta name="theme-color" content="#05070D">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Shariful Hasan — Head of Business, SRF Corporation">
+  <meta property="og:description" content="Digital business card — save the contact straight to your phone with one tap.">
+  <meta property="og:image" content="assets/logo.png">
+  <link rel="canonical" href="https://srfbd.com/sharifulhb-qr">
+
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('srf-theme'); } catch (e) { /* private mode */ }
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Digital business card — page-local styles (reuses global design tokens)
+       ========================================================================== */
+    .card-page {
+      min-height: calc(100vh - var(--header-h));
+      display: grid;
+      place-items: center;
+      padding: calc(var(--header-h) + 44px) 20px 44px;
+    }
+
+    .biz-card {
+      position: relative;
+      width: min(460px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 46px 36px 40px;
+      text-align: center;
+      overflow: hidden;
+      animation: card-in 0.7s var(--ease-out) both;
+    }
+    /* luminous aura behind the card, echoing the hero */
+    .biz-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(420px 210px at 50% -70px, rgba(33, 150, 243, 0.20), transparent 70%),
+        radial-gradient(320px 190px at 102% 0%, rgba(56, 189, 248, 0.10), transparent 70%);
+      pointer-events: none;
+    }
+    .biz-card > * { position: relative; }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .biz-mark {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      box-shadow: var(--glow-blue);
+      object-fit: contain;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .biz-company {
+      font-family: var(--font-accent);
+      font-size: 0.8rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .biz-name {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 6vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .biz-role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cyan);
+      margin: 0 0 10px;
+    }
+    .biz-role .sep { color: var(--muted); font-weight: 400; }
+
+    .biz-tagline {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 auto 26px;
+      max-width: 32ch;
+    }
+
+    .biz-details {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 0;
+      border-top: 1px solid var(--line-soft);
+      text-align: left;
+    }
+    .biz-details li { border-bottom: 1px solid var(--line-soft); }
+    .biz-details a,
+    .biz-details span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 4px;
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    .biz-details a:hover { color: var(--cyan); padding-left: 8px; }
+    .biz-details svg {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      color: var(--blue-2);
+    }
+    .biz-details .num-label {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .biz-actions { display: grid; gap: 12px; }
+    .biz-actions .btn { justify-content: center; margin-top: 0; }
+
+    /* primary row: save button + share button side by side */
+    .biz-actions-main {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .btn-share {
+      background: var(--surface-2);
+      color: var(--ink-2);
+      padding: 16px 18px;
+      font-size: 1rem;
+      border-radius: 12px;
+    }
+    .btn-share:hover {
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: var(--glow-blue);
+    }
+
+    /* secondary row: call / whatsapp / email */
+    .biz-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .save-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 14px 0 0;
+      display: none;
+    }
+    .save-hint.is-visible { display: block; animation: card-in 0.3s var(--ease-out); }
+
+    .back-home {
+      margin: 26px 0 0;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .back-home a { color: var(--muted); text-decoration: none; }
+    .back-home a:hover { color: var(--cyan); }
+
+    .card-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0 20px 34px;
+      margin: 0;
+    }
+
+    @media (max-width: 420px) {
+      .biz-card { padding: 36px 22px 30px; }
+      .biz-actions-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .biz-card, .save-hint { animation: none; }
+      .biz-details a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="SRF Corporation — home">
+        <img class="brand-mark" src="assets/logo.png" alt="" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">SRF</span>
+          <span class="brand-sub">Corporation</span>
+          <span class="brand-tag">Science Research Future</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="card-page">
+      <div>
+        <article class="biz-card">
+          <div style="display: flex; justify-content: center;">
+            <img class="biz-mark" src="assets/logo.png" alt="" width="88" height="88">
+          </div>
+          <p class="biz-company">SRF Corporation</p>
+          <h1 class="biz-name">Shariful Hasan</h1>
+          <p class="biz-role">Head of Business <span class="sep">·</span> SRF Corporation</p>
+          <p class="biz-tagline">Empowering Laboratories. Enabling Science.</p>
+
+          <ul class="biz-details">
+            <li>
+              <a href="tel:+8801715917627">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2.03Z"/></svg>
+                +880 1715-917627
+                <span class="num-label">Mobile</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+8801743034272">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 3h2.9l1.5 4.4-2 1.5a13 13 0 0 0 5.9 5.9l1.5-2 4.4 1.5v2.9a2 2 0 0 1-2.2 2A17 17 0 0 1 4.8 5.2 2 2 0 0 1 6.8 3Z"/></svg>
+                +880 1743-034272
+                <span class="num-label">Office</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:s.hasan@srfbd.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                s.hasan@srfbd.com
+              </a>
+            </li>
+            <li>
+              <a href="index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 6 3.8 9.5S14.5 18.8 12 21.5c-2.5-2.7-3.8-6-3.8-9.5S9.5 5.2 12 2.5Z"/></svg>
+                srfbd.com
+              </a>
+            </li>
+            <li>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5c0 6-8 11.5-8 11.5s-8-5.5-8-11.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="3"/></svg>
+                Holding 10, Noyabari, 100 Feet Madani Avenue, Vatara, Dhaka-1212
+              </span>
+            </li>
+          </ul>
+
+          <div class="biz-actions">
+            <div class="biz-actions-main">
+              <a class="btn btn-primary btn-lg" id="saveContact" href="sharifulhb-qr.vcf" download="sharifulhb-qr.vcf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                Save Contact to Phone
+              </a>
+              <button class="btn btn-share" id="shareCard" type="button" aria-label="Share this business card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.8 7.2-4.2M8.4 13.2l7.2 4.2"/></svg>
+              </button>
+            </div>
+            <div class="biz-actions-row">
+              <a class="btn btn-ghost btn-sm" href="tel:+8801715917627">Call</a>
+              <a class="btn btn-whatsapp btn-sm" href="https://wa.me/8801715917627?text=Hello%20Mr.%20Hasan%2C%20I%20got%20your%20digital%20business%20card%20and%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-ghost btn-sm" href="mailto:s.hasan@srfbd.com">Email</a>
+            </div>
+          </div>
+
+          <p class="save-hint" id="saveHint" role="status">Contact file downloaded — open it to add to your phone contacts.</p>
+        </article>
+
+        <p class="back-home"><a href="index.html">&larr; Back to srfbd.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <p class="card-footer">&copy; <span id="year">2026</span> SRF Corporation &middot; Science &middot; Research &middot; Future</p>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shariful Hasan",
+    "jobTitle": "Head of Business",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "SRF Corporation",
+      "url": "https://srfbd.com"
+    },
+    "telephone": "+8801715917627",
+    "email": "s.hasan@srfbd.com",
+    "url": "https://srfbd.com/sharifulhb-qr"
+  }
+  </script>
+  <script src="js/main.js"></script>
+  <script>
+    /* ---------- Business-card page behaviour ---------- */
+    (function () {
+      'use strict';
+
+      /* Hint after tapping Save Contact */
+      var saveBtn = document.getElementById('saveContact');
+      var hint = document.getElementById('saveHint');
+      if (saveBtn && hint) {
+        saveBtn.addEventListener('click', function () {
+          hint.classList.add('is-visible');
+          setTimeout(function () { hint.classList.remove('is-visible'); }, 6000);
+        });
+      }
+
+      /* Share button: native share sheet, clipboard fallback */
+      var shareBtn = document.getElementById('shareCard');
+      if (shareBtn) {
+        var shareData = {
+          title: 'Shariful Hasan — Head of Business, SRF Corporation',
+          text: 'Shariful Hasan — Head of Business, SRF Corporation. Save the digital business card:',
+          url: 'https://srfbd.com/sharifulhb-qr'
+        };
+        shareBtn.addEventListener('click', function () {
+          if (navigator.share) {
+            navigator.share(shareData).catch(function () { /* user cancelled */ });
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareData.url).then(function () {
+              var original = shareBtn.innerHTML;
+              shareBtn.innerHTML = 'Link copied!';
+              setTimeout(function () { shareBtn.innerHTML = original; }, 2000);
+            }).catch(function () { /* clipboard blocked */ });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

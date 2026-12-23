@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Hasan;Md. Shariful;;;
+FN:Md. Shariful Hasan
+ORG:SRF Corporation
+TITLE:Head of Business
+TEL;TYPE=CELL,VOICE:+8801715917627
+TEL;TYPE=WORK,VOICE:+8801743034272
+EMAIL;TYPE=INTERNET,WORK:s.hasan@srfbd.com
+URL:https://srfbd.com
+ADR;TYPE=WORK:;;Holding 10\, Noyabari\, 100 Feet Madani Avenue;Vatara;Dhaka;1212;Bangladesh
+NOTE:SRF Corporation — Empowering Laboratories. Enabling Science.
+END:VCARD
